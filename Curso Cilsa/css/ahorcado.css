@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    box-sizing: border-box;
+    font-family: 'Montserrat';
+}
+
+body{
+    background-color: #202020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #E5E5E5;
+}
+
+img{
+    width: 75%;
+    height: 75%;
+}
+
+#card-juego{
+    background-color: transparent;
+    width: 70%;
+    padding: 2rem;
+    border: none;
+    border-radius: 40px;
+}
+
+.contenedor-principal{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+    gap: 2rem;
+}
+
+/* ----------------- Interfaz del juego ----------------- */
+h1{
+    font-size: 1.4rem;
+    border-bottom: 1px solid #E5E5E5;;
+    text-align: center;
+    padding-bottom: 1rem;        
+}
+
+#teclado{
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.5rem;    
+}
+
+#palabra{
+    display: flex;
+    justify-content: center;
+    margin: 2rem;
+    flex-wrap: wrap;
+}
+
+.letra {
+    text-align: center;
+    margin: 0 0.5rem;
+    height: 3rem;
+    width: 3rem;
+    border: none;
+    border-bottom: 3px solid #E5E5E5;
+    border-radius: 0;
+    background-color: transparent;
+    outline: none;
+    cursor: default;
+    color: #E5E5E5;
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.tecla {
+    width: 3rem;
+    height: 3.5rem;
+    background-color: transparent;
+    border: 2px solid #E5E5E5;
+    color: #E5E5E5;
+    border-radius: 8px;
+    padding: 0.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+.tecla:hover {
+    background-color: #E5E5E5;
+    color: #202020;
+}
+
+.tecla-deshabilitada{
+    width: 3rem;
+    height: 3.5rem;
+    background-color: transparent;
+    border: 2px solid #494949;
+    color: #494949;
+    border-radius: 8px;
+    padding: 0.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: default;
+    text-align: center;
+}
+
+.tecla-deshabilitada:hover {
+    border: 2px solid #494949;
+    color: #494949;
+    pointer-events: none;
+}
+
+.pintar{
+    background-color: rgb(119, 218, 119);
+}
+
+.pintar-error{
+    background-color: rgb(218, 119, 119)
+}
+
+/* ----------------- Interfaz para los datos ----------------- */
+
+h3{
+    margin: 1rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+h3 span{
+    font-weight: normal;
+}
+
+button{
+    display: block;
+    width: fit-content;
+    margin: auto;
+    background-color: #E5E5E5;
+    color: #202020;
+    border: none;
+    border-radius: 40px;
+    font-weight: bold;
+    padding: 1rem;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #202020;
+    color: #E5E5E5;
+    border: 2px solid #E5E5E5;;
+}
+
+/* ----------------- Ocultar elemento, pero accesible para el lector de pantalla ----------------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ================= Responsive ================= */
+/* ----------------- Tablets & Celurares ----------------- */
+
+@media (max-width: 768px) {
+    #card-juego {
+        width: 95%;
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .contenedor-principal {
+        flex-direction: column; 
+        gap: 1.5rem;
+    }
+
+    img {
+        width: 50%;
+        max-width: 200px;
+    }
+
+    .letra {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.5rem;
+        margin: 0.2rem;
+    }
+
+    #teclado {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0.4rem;
+        width: 100%;
+    }
+
+    .tecla {
+        width: 100%; 
+        height: 3rem;
+        font-size: 1.1rem;
+        padding: 0;
+    }
+}
+
+/* ----------------- Celulares más pequeños ----------------- */
+@media (max-width: 480px) {
+    #card-juego {
+        padding: 1rem;
+    }
+
+    .letra {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1.2rem;
+        border-bottom-width: 2px;
+    }
+
+    #teclado {
+        grid-template-columns: repeat(6, 1fr); 
+        gap: 0.3rem;
+    }
+
+    .tecla {
+        height: 2.5rem;
+        font-size: 1rem;
+    }
+    
+    h3 {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,16 @@
+body{
+    background-color: #f4f4f4;
+}
+
+.card{
+    border-radius: 15px;
+}
+
+.publicacion{
+    margin-bottom: 20px;
+}
+
+textarea{
+    resize: none;
+    height: 120px;
+}
